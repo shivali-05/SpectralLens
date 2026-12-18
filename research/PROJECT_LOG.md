@@ -45,5 +45,33 @@
 - Added strict immutability unit test `test_feature_set_v1_frozen_and_immutable` in `tests/test_spectral.py`.
 - 106 tests passing with zero warnings and zero ruff lint errors.
 
+## 2026-10-27: FFT Foundations & Representation Study Notebook (Step 3.2)
+- Created and executed `notebooks/01_fft_and_representations.ipynb` (585 KB pre-computed).
+- Section 1: Visual trade-off of window size W in [32, 64, 128, 256] demonstrating bin resolution df = fs / W.
+- Section 2: Spectral leakage demonstration; Hann window achieves >100x sidelobe suppression on off-grid 5.4 Hz tone.
+- Section 3: Visual dissection of all 10 spectral descriptors (centroid, bandwidth, band ratios, peaks).
+- Section 4: Side-by-side time vs frequency domain analysis for all 4 anomaly types against normal baseline.
+- Configured ruff per-file-ignores for *.ipynb to allow sys.path bootstrap; ruff check and pytest 100% clean.
+
+## 2026-12-18: Full 30-Seed RQ1 Experiment Sweep (Step 3.3)
+- Executed `configs/experiments/rq1_representation_v1.yaml` (config hash `43b19f93`) across 2 signals x 4 anomaly types x 30 seeds = 240 series (1,680 evaluations in 131.72 s).
+- Saved `results.csv`, `summary.csv`, `metadata.json`, `point_scores.json`, and 16 diagnostic figures in `results/rq1_representation_v1/`.
+- Controls verified: `random_score` AP tracks dataset prevalence (0.0004–0.0575); `robust_z` fails on `frequency_shift` (AP 0.047–0.062) while spectral/hybrid Isolation Forest reach AP 0.981–0.998.
+
+## 2026-12-18: Paired Statistical Analysis & Hypothesis Scorecard (Step 3.4)
+- Implemented `src/spectrallens/evaluation/analysis.py` (`summarize_with_ci`, `compute_paired_comparisons`) and CLI `scripts/analyze_rq1.py`.
+- Generated `results/rq1_representation_v1/summary_ci.csv` (with 95% Student-t CIs and `n_features`) and `paired_comparisons.csv` (seed-by-seed delta AP, win/tie/loss counts, Wilcoxon & paired t-test p-values).
+- Verified null control (cal mean -0.0375 vs test mean -0.0393, median KS p=0.063) and easy 8-sigma spike control (100% hit, AP 0.1250 vs prevalence 0.00017).
+- Updated `research/HYPOTHESES.md` with dated outcomes for H1–H4 and all controls without modifying pre-registered predictions.
+- Added `tests/test_analysis.py` (110 tests passing, ruff clean).
+
+## 2026-12-18: Methodological Audit, Visualizations & M3 Report (Step 3.5)
+- Completed full methodological & statistical audit of RQ1 (Holm-Bonferroni across m=24 comparisons, paired bootstrap CIs vs Student-t CIs, point-spike stride-8 plateau verification from `point_scores.json`, null-control KS independence check on overlapping vs non-overlapping windows, and 240-series / 1,680-run reconciliation).
+- Corrected overstated H4 and null-control KS phrasing in `research/HYPOTHESES.md` while keeping all pre-registered predictions and frozen RQ1 baseline outputs intact.
+- Implemented `src/spectrallens/visualization/reports.py` (`plot_ap_comparison`, `plot_paired_deltas`, `holm_adjust`, `generate_rq1_report`), CLI `scripts/report_rq1.py`, and `tests/test_reports.py`.
+- Generated `results/rq1_representation_v1/REPORT.md` and summary figures `rq1_ap_comparison.png` & `rq1_paired_deltas.png`.
+- Full test suite: 113 tests passing with zero warnings and ruff lint clean. Milestone 3 complete.
+
+
 
 
